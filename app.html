@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PINKLE — Elena's Word Game</title>
+  <style>
+    body {
+      background-color: #ffe4ec;
+      color: #4a154b;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0;
+      padding: 20px;
+    }
+    .top-link {
+      align-self: flex-start;
+      color: #c2185b;
+      text-decoration: none;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    h1 {
+      color: #d63384;
+      margin: 5px 0;
+      letter-spacing: 3px;
+    }
+    #message {
+      height: 24px;
+      font-weight: bold;
+      color: #880e4f;
+      margin-bottom: 10px;
+    }
+    #board {
+      display: grid;
+      grid-template-rows: repeat(6, 55px);
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: repeat(5, 55px);
+      gap: 6px;
+    }
+    .tile {
+      width: 55px;
+      height: 55px;
+      border: 2px solid #f48fb1;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-radius: 8px;
+    }
+    .correct { background-color: #d63384; color: #fff; border-color: #d63384; }
+    .present { background-color: #f48fb1; color: #fff; border-color: #f48fb1; }
+    .absent  { background-color: #9e7b8f; color: #fff; border-color: #9e7b8f; }
+    #keyboard {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+    .kb-row {
+      display: flex;
+      gap: 5px;
+    }
+    .key {
+      padding: 12px 14px;
+      border: none;
+      border-radius: 6px;
+      background-color: #f8bbd0;
+      color: #4a154b;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .key:hover { background-color: #f48fb1; color: #fff; }
+    .key.correct { background-color: #d63384; color: #fff; }
+    .key.present { background-color: #f48fb1; color: #fff; }
+    .key.absent  { background-color: #9e7b8f; color: #fff; }
+    #reset-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #d63384;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="scratch.html" class="top-link">← Back to Scratch Page</a>
+  <h1>PINKLE</h1>
+  <p style="margin-top:0;">Guess the 5-letter art, baking, or volleyball word in 6 tries!</p>
+  <div id="message"></div>
+
+  <div id="board"></div>
+  <div id="keyboard"></div>
+  <button id="reset-btn" onclick="initGame()">Play Again</button>
+
+  <script>
+    const words = ["SPIKE", "SERVE", "PAINT", "CLAYS", "BLUSH", "CREAM", "HEART", "BAKER", "PEARL", "ROSES"];
+    const keyElements = {};
+    let targetWord = "";
+    let currentRow = 0;
+    let currentCol = 0;
+    let gameOver = false;
+    const guesses = [];
+
+    const kbLayout = [
+      ["Q","W","E","R","T","Y","U","I","O","P"],
+      ["A","S","D","F","G","H","J","K","L"],
+      ["ENTER","Z","X","C","V","B","N","M","⌫"]
+    ];
+
+    function initGame() {
+      targetWord = words[Math.floor(Math.random() * words.length)];
+      currentRow = 0;
+      currentCol = 0;
+      gameOver = false;
+      document.getElementById("message").textContent = "";
+      guesses.length = 0;
+
+      const board = document.getElementById("board");
+      board.innerHTML = "";
+      for (let r = 0; r < 6; r++) {
+        guesses.push(["", "", "", "", ""]);
+        const rowDiv = document.createElement("div");
+        rowDiv.className = "row";
+        for (let c = 0; c < 5; c++) {
+          const tile = document.createElement("div");
+          tile.className = "tile";
+          tile.id = `tile-${r}-${c}`;
+          rowDiv.appendChild(tile);
+        }
+        board.appendChild(rowDiv);
+      }
+
+      const kb = document.getElementById("keyboard");
+      kb.innerHTML = "";
+      kbLayout.forEach(row => {
+        const rowDiv = document.createElement("div");
+        rowDiv.className = "kb-row";
+        row.forEach(key => {
+          const btn = document.createElement("button");
+          btn.className = "key";
+          btn.textContent = key;
+          btn.onclick = () => handleKey(key);
+          keyElements[key] = btn;
+          rowDiv.appendChild(btn);
+        });
+        kb.appendChild(rowDiv);
+      });
+    }
+
+    function handleKey(key) {
+      if (gameOver) return;
+      if (key === "⌫" || key === "BACKSPACE") {
+        if (currentCol > 0) {
+          currentCol--;
+          guesses[currentRow][currentCol] = "";
+          document.getElementById(`tile-${currentRow}-${currentCol}`).textContent = "";
+        }
+      } else if (key === "ENTER") {
+        if (currentCol < 5) {
+          document.getElementById("message").textContent = "Not enough letters!";
+          return;
+        }
+        checkGuess();
+      } else if (/^[A-Z]$/.test(key) && currentCol < 5) {
+        guesses[currentRow][currentCol] = key;
+        document.getElementById(`tile-${currentRow}-${currentCol}`).textContent = key;
+        currentCol++;
+        document.getElementById("message").textContent = "";
+      }
+    }
+
+    function updateKeyState(letter, state) {
+      const btn = keyElements[letter];
+      if (!btn) return;
+      if (btn.classList.contains("correct")) return;
+      if (state === "present" && btn.classList.contains("present")) return;
+      btn.classList.remove("correct", "present", "absent");
+      btn.classList.add(state);
+    }
+
+    function checkGuess() {
+      const guess = guesses[currentRow].join("");
+      const statuses = Array(5).fill("absent");
+      const remainingCounts = {};
+
+      for (let i = 0; i < 5; i++) {
+        if (guess[i] === targetWord[i]) {
+          statuses[i] = "correct";
+        } else {
+          const ch = targetWord[i];
+          remainingCounts[ch] = (remainingCounts[ch] || 0) + 1;
+        }
+      }
+
+      for (let i = 0; i < 5; i++) {
+        if (statuses[i] === "absent" && remainingCounts[guess[i]] > 0) {
+          statuses[i] = "present";
+          remainingCounts[guess[i]]--;
+        }
+        const tile = document.getElementById(`tile-${currentRow}-${i}`);
+        tile.classList.add(statuses[i]);
+        updateKeyState(guess[i], statuses[i]);
+      }
+
+      if (guess === targetWord) {
+        document.getElementById("message").textContent = "Yay! You guessed it! 💖";
+        gameOver = true;
+      } else if (currentRow === 5) {
+        document.getElementById("message").textContent = `Game over! The word was ${targetWord}.`;
+        gameOver = true;
+      } else {
+        currentRow++;
+        currentCol = 0;
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const k = e.key.toUpperCase();
+      if (k === "ENTER" || k === "BACKSPACE" || /^[A-Z]$/.test(k)) {
+        handleKey(k);
+      }
+    });
+
+    initGame();
+  </script>
+</body>
+</html>
