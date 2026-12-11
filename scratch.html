@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volleyball, Art &amp; Inspiration — Elena Ady</title>
+  <link rel="stylesheet" href="scratch.css" />
+</head>
+<body id="top">
+
+  <!-- Div 1: Navigation Bar -->
+  <div class="nav-bar">
+    <a href="index.html">← Back to Professional Résumé</a>
+    <a href="#tableau-section">Jump to Volleyball Data ↓</a>
+    <a href="app.html">Play Elena's Pinkle Game →</a>
+  </div>
+
+  <!-- Div 2: Main Content Container -->
+  <div class="main-container">
+    <h1>Volleyball, Art &amp; Becoming</h1>
+    <p class="subtitle">A from-scratch page about my love for competitive volleyball, the new pro volleyball league, and creating with clay.</p>
+
+    <!-- Non-Bootstrap Image -->
+    <img src="https://picsum.photos/seed/volleyballpink/700/400" alt="Volleyball court and aesthetic vibe" class="hero-img" />
+
+    <h2>Why I Love Volleyball (Nested List)</h2>
+    <!-- Unordered list embedded inside an ordered list -->
+    <ol class="routine-list">
+      <li>Competitive High School &amp; Nationals Experience
+        <ul>
+          <li>Learning teamwork, communication, and grit on the court</li>
+          <li>Competing at Nationals with my teammates</li>
+        </ul>
+      </li>
+      <li>Following the New Pro Volleyball League
+        <ul>
+          <li>Watching women's volleyball grow to a national stage</li>
+          <li>Seeing former college stars compete professionally</li>
+        </ul>
+      </li>
+      <li>Balancing Sports with Art &amp; Baking
+        <ul>
+          <li>Bringing discipline from athletics into painting and sculpting</li>
+          <li>Making food I love to share with friends and family</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h2>Shaped Like Clay (YouTube)</h2>
+    <p>As a sculptor and artist, this message about Christ forming us like clay is one of my favorites:</p>
+    <div class="video-wrapper">
+      <iframe
+        width="560"
+        height="315"
+        src="https://www.youtube.com/embed/PFDRLZszIEg"
+        title="Jesus The Master Potter Shapes Us"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </div>
+
+  <!-- Div 3: Tableau Section -->
+  <div class="tableau-container" id="tableau-section">
+    <h2>Interactive Volleyball Data Visualization</h2>
+    <p>Explore this live, interactive Tableau dashboard below:</p>
+    <div class='tableauPlaceholder' id='viz1700000000000' style='position: relative; margin: 0 auto;'>
+      <noscript>
+        <a href='https://public.tableau.com/'>
+          <img alt='Tableau Visualization' src='https://public.tableau.com/static/images/Re/RegionalSampleWorkbook/Storms/1_rss.png' style='border: none' />
+        </a>
+      </noscript>
+      <object class='tableauViz' style='display:none;'>
+        <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+        <param name='embed_code_version' value='3' />
+        <param name='site_root' value='' />
+        <param name='name' value='RegionalSampleWorkbook/Storms' />
+        <param name='tabs' value='no' />
+        <param name='toolbar' value='yes' />
+      </object>
+    </div>
+    <script type='text/javascript'>
+      var divElement = document.getElementById('viz1700000000000');
+      var vizElement = divElement.getElementsByTagName('object')[0];
+      vizElement.style.width = '100%';
+      vizElement.style.height = '500px';
+      var scriptElement = document.createElement('script');
+      scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+      vizElement.parentNode.insertBefore(scriptElement, vizElement);
+    </script>
+
+    <p class="back-to-top">
+      <a href="#top">↑ Back to Top</a>
+    </p>
+  </div>
+
+</body>
+</html>
